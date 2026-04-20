@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - Vitality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#6cdf64",
+                        "on-surface-variant": "#5a3f47",
+                        "outline": "#8e6f77",
+                        "primary-fixed-dim": "#ffb0c9",
+                        "outline-variant": "#e2bdc7",
+                        "surface-container-high": "#ffe1e8",
+                        "surface-container-highest": "#f9dbe2",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#006e11",
+                        "primary-container": "#e6007e",
+                        "on-background": "#27171c",
+                        "on-primary-container": "#ffffff",
+                        "secondary-fixed": "#ffd9e2",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#fff8f8",
+                        "inverse-on-surface": "#ffecf0",
+                        "surface-container-low": "#fff0f2",
+                        "error-container": "#ffdad6",
+                        "secondary": "#a82f63",
+                        "on-tertiary-fixed-variant": "#00530a",
+                        "secondary-container": "#ff74a8",
+                        "on-secondary-container": "#75003d",
+                        "primary": "#b90064",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#3e001e",
+                        "tertiary-container": "#008a18",
+                        "background": "#fff8f8",
+                        "on-primary-fixed-variant": "#8e004b",
+                        "secondary-fixed-dim": "#ffb0c9",
+                        "on-primary-fixed": "#3e001e",
+                        "on-secondary-fixed-variant": "#88134b",
+                        "on-surface": "#27171c",
+                        "inverse-surface": "#3e2b31",
+                        "surface-container": "#ffe8ed",
+                        "tertiary-fixed": "#88fc7d",
+                        "on-tertiary-container": "#ffffff",
+                        "primary-fixed": "#ffd9e2",
+                        "surface-bright": "#fff8f8",
+                        "surface-variant": "#f9dbe2",
+                        "surface-tint": "#b90064",
+                        "on-tertiary-fixed": "#002202",
+                        "surface-dim": "#f0d3da",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#ffb0c9",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Lexend", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex flex-col h-screen w-72 border-r-0 bg-[#FFF8F8] dark:bg-[#1A0F12] bg-[#F2E8E8] dark:bg-[#3D282E] tonal-shift flat no-shadows py-10 px-6 space-y-8 flex-shrink-0 z-40 fixed left-0 top-0">
+<!-- Brand / Header -->
+<div class="flex flex-col items-start space-y-2 mb-8">
+<h1 class="text-[#B90064] font-black uppercase tracking-tighter text-2xl font-headline">ANTIGENDUT</h1>
+<p class="font-headline font-medium text-lg text-on-surface-variant">ANTIGENDUT</p>
+<p class="font-body text-sm text-on-surface-variant/70">Premium Health Tracking</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center space-x-4 px-4 py-3 rounded-lg bg-surface-container-high transition-transform duration-300 scale-[0.98] text-[#B90064] dark:text-[#E6007E] font-extrabold border-r-4 border-[#B90064] font-headline" href="#">
+<span class="material-symbols-outlined fill-icon text-[#B90064] dark:text-[#E6007E]">grid_view</span>
+<span>Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center space-x-4 px-4 py-3 rounded-lg hover:translate-x-1 transition-transform duration-300 text-[#27171C]/50 dark:text-[#FFF8F8]/50 font-headline" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Daily Entry</span>
+</a>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-lg hover:translate-x-1 transition-transform duration-300 text-[#27171C]/50 dark:text-[#FFF8F8]/50 font-headline" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>History</span>
+</a>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-lg hover:translate-x-1 transition-transform duration-300 text-[#27171C]/50 dark:text-[#FFF8F8]/50 font-headline" href="#">
+<span class="material-symbols-outlined">show_chart</span>
+<span>Trends</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="mt-auto">
+<button class="w-full py-4 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-label text-sm font-bold shadow-[0_16px_32px_-12px_rgba(39,23,28,0.06)] hover:opacity-90 transition-opacity">
+                Log Meal
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-72 min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-4 bg-[#FFF8F8]/80 dark:bg-[#27171C]/80 backdrop-blur-xl docked full-width top-0 z-50 no-border bg-[#FFF8F8] dark:bg-[#27171C] shadow-[0_16px_32px_-12px_rgba(39,23,28,0.06)] sticky">
+<div class="flex items-center md:hidden">
+<h1 class="text-2xl font-black tracking-widest text-[#B90064] dark:text-[#E6007E] font-headline uppercase">ANTIGENDUT</h1>
+</div>
+<!-- Spacer for desktop to keep actions right-aligned -->
+<div class="hidden md:block flex-1">
+<h2 class="font-headline text-xl text-on-surface font-semibold tracking-tight">Today's Overview</h2>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 rounded-full hover:bg-[#E6007E]/10 transition-colors text-[#B90064] dark:text-[#E6007E]">
+<span class="material-symbols-outlined">notifications_active</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#E6007E]/10 transition-colors text-[#B90064] dark:text-[#E6007E]">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-6 md:p-10 space-y-10 max-w-7xl mx-auto w-full">
+<!-- Date & Greeting Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="font-label text-on-surface-variant font-medium mb-1">Thursday, Oct 26</p>
+<h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface">Good Morning, <span class="text-primary">Alex.</span></h2>
+</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-label text-sm font-semibold">
+<span class="material-symbols-outlined text-[18px] mr-2">sentiment_very_satisfied</span> High Energy
+                    </span>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+<!-- Calorie Summary (Hero Module) -->
+<article class="md:col-span-8 bg-surface-container-low rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[320px]">
+<!-- Decorative Gradient Blob -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex justify-between items-start z-10">
+<div>
+<h3 class="font-headline text-lg font-medium text-on-surface-variant mb-1">Calories Remaining</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-6xl md:text-7xl font-bold tracking-tight text-on-surface">1,420</span>
+<span class="font-body text-on-surface-variant">kcal</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-highest rounded-2xl">
+<span class="material-symbols-outlined text-primary text-3xl">local_fire_department</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-8 z-10">
+<div class="bg-surface-container-highest/50 backdrop-blur-md rounded-2xl p-5 border border-outline-variant/15">
+<p class="font-label text-sm text-on-surface-variant mb-2">Consumed</p>
+<p class="font-headline text-2xl font-semibold text-on-surface">850 <span class="text-sm font-body font-normal text-on-surface-variant">kcal</span></p>
+</div>
+<div class="bg-surface-container-highest/50 backdrop-blur-md rounded-2xl p-5 border border-outline-variant/15">
+<p class="font-label text-sm text-on-surface-variant mb-2">Burned</p>
+<p class="font-headline text-2xl font-semibold text-tertiary">320 <span class="text-sm font-body font-normal text-on-surface-variant">kcal</span></p>
+</div>
+</div>
+</article>
+<!-- Macro Breakdown -->
+<article class="md:col-span-4 bg-surface-container-low rounded-3xl p-8 flex flex-col justify-between">
+<h3 class="font-headline text-lg font-medium text-on-surface-variant mb-6">Macros</h3>
+<div class="space-y-6">
+<!-- Protein -->
+<div>
+<div class="flex justify-between font-label text-sm mb-2">
+<span class="text-on-surface font-semibold">Protein</span>
+<span class="text-on-surface-variant">45g / 120g</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 37%"></div>
+</div>
+</div>
+<!-- Carbs -->
+<div>
+<div class="flex justify-between font-label text-sm mb-2">
+<span class="text-on-surface font-semibold">Carbs</span>
+<span class="text-on-surface-variant">110g / 200g</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 55%"></div>
+</div>
+</div>
+<!-- Fats -->
+<div>
+<div class="flex justify-between font-label text-sm mb-2">
+<span class="text-on-surface font-semibold">Fats</span>
+<span class="text-on-surface-variant">30g / 65g</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 46%"></div>
+</div>
+</div>
+</div>
+</article>
+<!-- Recent Entries List -->
+<article class="md:col-span-7 bg-surface-container-lowest rounded-3xl p-8 shadow-[0_8px_24px_-12px_rgba(39,23,28,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-xl font-semibold text-on-surface">Recent Entries</h3>
+<button class="text-primary font-label text-sm font-semibold hover:text-primary-container transition-colors">View All</button>
+</div>
+<div class="space-y-6">
+<!-- Entry 1 -->
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bakery_dining</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-semibold text-on-surface">Avocado Toast</h4>
+<p class="font-body text-sm text-on-surface-variant">Breakfast • 8:30 AM</p>
+</div>
+<div class="text-right">
+<p class="font-headline font-semibold text-on-surface">320</p>
+<p class="font-label text-xs text-on-surface-variant">kcal</p>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">local_cafe</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-semibold text-on-surface">Oat Milk Latte</h4>
+<p class="font-body text-sm text-on-surface-variant">Snack • 10:15 AM</p>
+</div>
+<div class="text-right">
+<p class="font-headline font-semibold text-on-surface">150</p>
+<p class="font-label text-xs text-on-surface-variant">kcal</p>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">set_meal</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-semibold text-on-surface">Grilled Chicken Salad</h4>
+<p class="font-body text-sm text-on-surface-variant">Lunch • 1:00 PM</p>
+</div>
+<div class="text-right">
+<p class="font-headline font-semibold text-on-surface">380</p>
+<p class="font-label text-xs text-on-surface-variant">kcal</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Weight Progress Chart Placeholder -->
+<article class="md:col-span-5 bg-surface-container-low rounded-3xl p-8 flex flex-col">
+<h3 class="font-headline text-lg font-medium text-on-surface-variant mb-2">Weight Progress</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-headline text-4xl font-bold tracking-tight text-on-surface">168.4</span>
+<span class="font-body text-on-surface-variant">lbs</span>
+<span class="ml-auto inline-flex items-center text-tertiary font-label text-sm font-semibold bg-tertiary-fixed/20 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_down</span> 1.2 lbs this week
+                        </span>
+</div>
+<!-- Abstract Chart Representation -->
+<div class="flex-1 w-full bg-surface-container-highest/40 rounded-2xl flex items-end justify-between p-4 min-h-[150px] gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm" style="height: 80%"></div>
+<div class="w-full bg-primary/30 rounded-t-sm" style="height: 75%"></div>
+<div class="w-full bg-primary/40 rounded-t-sm" style="height: 60%"></div>
+<div class="w-full bg-primary/50 rounded-t-sm" style="height: 65%"></div>
+<div class="w-full bg-primary/60 rounded-t-sm" style="height: 50%"></div>
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 45%"></div>
+</div>
+<div class="flex justify-between mt-2 font-label text-xs text-on-surface-variant px-2">
+<span>Mon</span>
+<span>Wed</span>
+<span>Fri</span>
+<span>Sun</span>
+</div>
+</article>
+</div>
+</main>
+</div>
+</body></html>
